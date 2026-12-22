@@ -1,6 +1,6 @@
 const SUPABASE_URL="https://xncchiwlxfoytvycjvvo.supabase.co";
 const SUPABASE_KEY="sb_publishable_1c9rkFyjtQUZmRBor3PKMA_P16gBFVW";
-const API=SUPABASE_URL+"/rest/v1/news?select=id,title,summary,article_body,source_links,source,category,published_at,is_pinned&is_hidden=eq.false&generation_status=eq.published&order=is_pinned.desc,published_at.desc&limit=60";
+const API=SUPABASE_URL+"/rest/v1/news?select=id,title,summary,article_body,source_links,source,category,published_at,is_pinned&is_hidden=eq.false&generation_status=eq.published&order=published_at.desc&limit=60";
 
 let language="ar",news=[],category="all";
 const $=s=>document.querySelector(s);
@@ -66,14 +66,38 @@ function visibleNews(){
 }
 
 function render(){
- const items=visibleNews();
- $("#newsContainer").innerHTML=items.length?items.map(n=>`
+ const items=visibleNews().sort((a,b)=>new Date(b.published_at)-new Date(a.published_at));
+ const date=n=>new Date(n.published_at).toLocaleString(language==="ar"?"ar-EG":language==="ru"?"ru-RU":"en-GB",{dateStyle:"medium",timeStyle:"short"});
+ const label=n=>({egypt:"مصر",world:"العالم",technology:"تكنولوجيا",sports:"رياضة",science:"علوم",economy:"اقتصاد",business:"اقتصاد"}[n.category]||"أخبار");
+ if(!items.length){
+  $("#newsContainer").innerHTML='<p class="news-status">لا توجد أخبار مطابقة حاليًا.</p>';
+  return;
+ }
+ const featured=items[0];
+ const rest=items.slice(1);
+ $("#newsContainer").innerHTML=`
+ <div class="newsroom-top"><span class="newsroom-live"><i></i> NOW NEWSROOM</span><span>${items.length} ${language==="ar"?"خبر منشور":"PUBLISHED STORIES"}</span></div>
+ <div class="breaking-line"><b>${language==="ar"?"آخر الأخبار":"LATEST"}</b><span>${esc(featured.title)}</span></div>
+ <article class="featured-story" data-id="${featured.id}" tabindex="0">
+  <div class="featured-kicker">${label(featured)} <span>•</span> ${date(featured)}</div>
+  <div class="featured-copy">
+   <span class="featured-label">${language==="ar"?"الخبر الأبرز":"TOP STORY"}</span>
+   <h2>${esc(featured.title)}</h2>
+   <p>${esc(featured.summary)}</p>
+   <span class="featured-read">${language==="ar"?"اقرأ القصة كاملة":"READ FULL STORY"} ↗</span>
+  </div>
+  <div class="featured-index">01</div>
+ </article>
+ <div class="news-list-heading"><div><small>THE NEWS FEED</small><h3>${language==="ar"?"أحدث القصص":"Latest stories"}</h3></div><span>${language==="ar"?"مرتبة من الأحدث إلى الأقدم":"NEWEST FIRST"}</span></div>
+ <div class="news-grid">${rest.map((n,i)=>`
  <article class="news-card" data-id="${n.id}" tabindex="0">
-  <div class="news-meta"><span>${esc(n.category)}</span><span>${esc(new Date(n.published_at).toLocaleDateString(language==="ar"?"ar-EG":language==="ru"?"ru-RU":"en-GB"))}</span></div>
+  <div class="news-meta"><span>${label(n)}</span><time>${date(n)}</time></div>
   <h3>${esc(n.title)}</h3>
   <p>${esc(n.summary)}</p>
-  <span class="news-more">اقرأ التفاصيل ↗</span>
- </article>`).join(""):'<p class="news-status">لا توجد أخبار مطابقة حاليًا.</p>';
+  <span class="news-more">${language==="ar"?"اقرأ التفاصيل":"READ STORY"} ↗</span>
+  <span class="story-number">${String(i+2).padStart(2,"0")}</span>
+ </article>`).join("")}</div>`;
+ $("#newsCount").textContent="LIVE · "+items.length+" ARTICLES";
 }
 
 $("#newsContainer").onclick=e=>{
