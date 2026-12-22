@@ -146,6 +146,19 @@ async function loadNews(){
  }
 }
 
+
+const themeToggle=$("#themeToggle");
+function applyTheme(theme){
+ document.documentElement.dataset.theme=theme;
+ localStorage.setItem("now-theme",theme);
+ if(themeToggle){
+  themeToggle.textContent=theme==="dark"?"☀️":"🌙";
+  themeToggle.title=theme==="dark"?"الوضع الفاتح":"الوضع الداكن";
+ }
+}
+applyTheme(localStorage.getItem("now-theme")||"dark");
+themeToggle.onclick=()=>applyTheme(document.documentElement.dataset.theme==="dark"?"light":"dark");
+
 setLanguage("ar");
 loadNews();
 setInterval(loadNews,300000);
