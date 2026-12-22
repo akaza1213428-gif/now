@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08090b">
+<title>NOW — News, without the noise</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="#">NOW<span>.</span></a>
+  <nav>
+    <a href="#latest" data-en="Latest" data-ar="الأحدث" data-ru="Последнее">الأحدث</a>
+    <a href="#sections" data-en="Sections" data-ar="الأقسام" data-ru="Разделы">الأقسام</a>
+    <a href="#about" data-en="About" data-ar="عن NOW" data-ru="О NOW">عن NOW</a>
+  </nav>
+  <div class="tools">
+    <button id="lang">EN</button>
+    <button id="searchToggle" aria-label="Search">⌕</button>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="hero-top"><span class="live-dot"></span><span data-en="THE WORLD, IN FOCUS" data-ar="العالم تحت المجهر" data-ru="МИР В ФОКУСЕ">العالم تحت المجهر</span><span class="date" id="today"></span></div>
+  <h1 data-en="Stay informed.<br>Stay ahead." data-ar="خليك على اطلاع.<br>وسابق الأحداث." data-ru="Будь в курсе.<br>Будь впереди.">خليك على اطلاع.<br>وسابق الأحداث.</h1>
+  <p data-en="A clearer view of what matters." data-ar="رؤية أوضح للأحداث المهمة." data-ru="Ясный взгляд на главное.">رؤية أوضح للأحداث المهمة.</p>
+  <a class="explore" href="#latest" data-en="EXPLORE THE NEWS ↓" data-ar="اكتشف الأخبار ↓" data-ru="ЧИТАТЬ НОВОСТИ ↓">اكتشف الأخبار ↓</a>
+  <div class="hero-mark">N<span>.</span></div>
+</section>
+
+<section id="latest" class="section">
+  <div class="section-head"><div><span class="eyebrow">01 / NOW</span><h2 data-en="Latest stories" data-ar="أحدث الأخبار" data-ru="Последние новости">أحدث الأخبار</h2></div><span class="muted" data-en="COMING SOON" data-ar="قريبًا" data-ru="СКОРО">قريبًا</span></div>
+  <div class="empty">
+    <span class="empty-icon">N.</span>
+    <h3 data-en="The first headlines are on their way." data-ar="أول الأخبار في الطريق." data-ru="Первые новости скоро появятся.">أول الأخبار في الطريق.</h3>
+    <p data-en="We're preparing the newsroom. Check back soon." data-ar="نجهّز غرفة الأخبار. ارجع قريبًا." data-ru="Мы готовим редакцию. Загляните позже.">نجهّز غرفة الأخبار. ارجع قريبًا.</p>
+  </div>
+</section>
+
+<section id="sections" class="section categories">
+  <div class="section-head"><div><span class="eyebrow">02 / EXPLORE</span><h2 data-en="Explore topics" data-ar="استكشف الأقسام" data-ru="Темы">استكشف الأقسام</h2></div></div>
+  <div class="category-grid">
+    <a href="#latest"><span>01</span><strong data-en="Egypt" data-ar="مصر" data-ru="Египет">مصر</strong><b>↗</b></a>
+    <a href="#latest"><span>02</span><strong data-en="World" data-ar="العالم" data-ru="Мир">العالم</strong><b>↗</b></a>
+    <a href="#latest"><span>03</span><strong data-en="Technology" data-ar="تكنولوجيا" data-ru="Технологии">تكنولوجيا</strong><b>↗</b></a>
+    <a href="#latest"><span>04</span><strong data-en="Sports" data-ar="رياضة" data-ru="Спорт">رياضة</strong><b>↗</b></a>
+    <a href="#latest"><span>05</span><strong data-en="Science" data-ar="علوم" data-ru="Наука">علوم</strong><b>↗</b></a>
+    <a href="#latest"><span>06</span><strong data-en="Business" data-ar="اقتصاد" data-ru="Бизнес">اقتصاد</strong><b>↗</b></a>
+  </div>
+</section>
+
+<section id="about" class="about">
+  <span class="eyebrow">03 / ABOUT</span>
+  <h2 data-en="News should make sense." data-ar="الأخبار لازم تكون واضحة." data-ru="Новости должны быть понятными.">الأخبار لازم تكون واضحة.</h2>
+  <p data-en="NOW is an independent news platform in the making, built to bring important stories into focus." data-ar="NOW منصة أخبار مستقلة قيد الإطلاق، هدفها تقديم الأحداث المهمة بصورة واضحة." data-ru="NOW — независимая новостная платформа, созданная для ясного освещения важных событий.">NOW منصة أخبار مستقلة قيد الإطلاق، هدفها تقديم الأحداث المهمة بصورة واضحة.</p>
+</section>
+</main>
+<footer><a class="brand" href="#">NOW<span>.</span></a><span>PART OF ONE NETWORK</span><span>© 2026 NOW</span></footer>
+<div class="search-panel" id="searchPanel"><button id="closeSearch">×</button><input id="searchInput" placeholder="ابحث في NOW..." /></div>
+<script src="app.js"></script>
+</body>
+</html>
