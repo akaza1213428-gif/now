@@ -1,6 +1,6 @@
 const SUPABASE_URL="https://xncchiwlxfoytvycjvvo.supabase.co";
 const SUPABASE_KEY="sb_publishable_1c9rkFyjtQUZmRBor3PKMA_P16gBFVW";
-const API=SUPABASE_URL+"/rest/v1/news?select=id,title,summary,article_body,source_links,source,category,published_at,is_pinned&is_hidden=eq.false&generation_status=eq.published&order=published_at.desc&limit=60";
+const API=SUPABASE_URL+"/rest/v1/news?select=id,title,summary,article_body,source_links,source,category,published_at,is_pinned,image_url&is_hidden=eq.false&generation_status=eq.published&order=published_at.desc&limit=60";
 
 let language="ar",news=[],category="all";
 const $=s=>document.querySelector(s);
@@ -79,6 +79,7 @@ function render(){
  <div class="newsroom-top"><span class="newsroom-live"><i></i> NOW NEWSROOM</span><span>${items.length} ${language==="ar"?"خبر منشور":"PUBLISHED STORIES"}</span></div>
  <div class="breaking-line"><b>${language==="ar"?"آخر الأخبار":"LATEST"}</b><span>${esc(featured.title)}</span></div>
  <article class="featured-story" data-id="${featured.id}" tabindex="0">
+  ${featured.image_url?'<img class="story-photo featured-photo" src="'+esc(featured.image_url)+'" alt="" loading="lazy">':''}
   <div class="featured-kicker">${label(featured)} <span>•</span> ${date(featured)}</div>
   <div class="featured-copy">
    <span class="featured-label">${language==="ar"?"الخبر الأبرز":"TOP STORY"}</span>
@@ -91,6 +92,7 @@ function render(){
  <div class="news-list-heading"><div><small>THE NEWS FEED</small><h3>${language==="ar"?"أحدث القصص":"Latest stories"}</h3></div><span>${language==="ar"?"مرتبة من الأحدث إلى الأقدم":"NEWEST FIRST"}</span></div>
  <div class="news-grid">${rest.map((n,i)=>`
  <article class="news-card" data-id="${n.id}" tabindex="0">
+  ${n.image_url?'<img class="story-photo card-photo" src="'+esc(n.image_url)+'" alt="" loading="lazy">':''}
   <div class="news-meta"><span>${label(n)}</span><time>${date(n)}</time></div>
   <h3>${esc(n.title)}</h3>
   <p>${esc(n.summary)}</p>
@@ -105,22 +107,31 @@ $("#newsContainer").onclick=e=>{
  if(!card)return;
  const n=news.find(x=>String(x.id)===card.dataset.id);
  const links=Array.isArray(n.source_links)?n.source_links:[];
- $("#newsModal").innerHTML=`<article>
- <button id="modalClose">إغلاق ×</button>
+ $("#newsModal").innerHTML=`<article class="article-page">
+ <button id="modalClose">رجوع ×</button>
  <div class="news-meta"><span>${esc(n.category)}</span><span>${esc(new Date(n.published_at).toLocaleString())}</span></div>
+ ${n.image_url?'<img class="article-hero-image" src="'+esc(n.image_url)+'" alt="'+esc(n.title)+'">':''}
  <h2>${esc(n.title)}</h2>
  <p>${esc(n.article_body||n.summary)}</p>
  <hr><b>المصادر</b>
  ${links.map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.source||"المصدر الأصلي")} ↗</a>`).join("")}
  </article>`;
  $("#newsModal").classList.add("open");
- $("#modalClose").onclick=()=>$("#newsModal").classList.remove("open");
+ document.body.classList.add("reading-article");
+ history.pushState({articleId:n.id},"","#article-"+n.id);
+ $("#modalClose").onclick=closeArticle;
 };
 
 $("#searchInput").oninput=render;
 document.body.insertAdjacentHTML("beforeend",'<div id="newsModal"></div>');
-$("#newsModal").onclick=e=>{if(e.target.id==="newsModal")e.currentTarget.classList.remove("open")};
-document.addEventListener("keydown",e=>{if(e.key==="Escape")$("#newsModal").classList.remove("open")});
+function closeArticle(){
+ $("#newsModal").classList.remove("open");
+ document.body.classList.remove("reading-article");
+ if(location.hash.startsWith("#article-")) history.replaceState(null,"",location.pathname+location.search);
+}
+$("#newsModal").onclick=e=>{if(e.target.id==="newsModal")closeArticle()};
+window.addEventListener("popstate",()=>{if(!location.hash.startsWith("#article-")){ $("#newsModal").classList.remove("open"); document.body.classList.remove("reading-article"); }});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeArticle()});
 
 async function loadNews(){
  try{
